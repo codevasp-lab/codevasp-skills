@@ -1,5 +1,5 @@
 ---
-name: codevasp-uppsala-screening-guide
+name: codevasp-uppsala-screening
 description: Expert guidance on CodeVASP Uppsala Screening API integration. Use for wallet address risk detection and KYT (Know Your Transaction) analysis via Uppsala Security.
 metadata: 
   tags: ["codevasp", "uppsala", "screening", "compliance", "AML", "KYT"]
@@ -23,9 +23,9 @@ This skill provides the AI agent with the necessary procedures, references, and 
 
 API references are **not bundled** with this skill. They live at [docs.codevasp.com](https://docs.codevasp.com), which is the single source of truth. Fetch only the page(s) needed for the current question.
 
-- **How to fetch**: Prefer `curl -s <url>` so you get the raw Markdown verbatim. If only a web-fetch tool is available, ask it to return the page content verbatim, not a summary — field names, required flags, and enum values must be exact.
+- **How to fetch**: Prefer `curl -fsSL <url>` so you get the raw Markdown verbatim. If only a web-fetch tool is available, ask it to return the page content verbatim, not a summary — field names, required flags, and enum values must be exact.
 - **Page not listed below?** Fetch `https://docs.codevasp.com/llms.txt` (index of every page) and use the entries under `## English` → `Uppsala Screening`.
-- **Don't know which page covers a topic?** Search the docs: `curl -s 'https://docs.codevasp.com/.well-known/search?q=<query>&lang=en'` returns matching pages with their Markdown URLs. Use it to locate pages, then fetch the page itself for the full text.
+- **Don't know which page covers a topic?** Search the docs: `curl -fsSL 'https://docs.codevasp.com/.well-known/search?q=<query>&lang=en'` returns matching pages with their Markdown URLs. Use it to locate pages, then fetch the page itself for the full text.
 - **Fetch failed** (no network, blocked, 404): tell the user you could not load the official documentation and name the page you tried. Do not answer from memory as if it were verified.
 
 ## Resource Map
@@ -50,7 +50,7 @@ When the user requests assistance with CodeVASP Uppsala Screening integrations, 
 1. Always start by fetching the relevant page(s) to find authoritative answers.
 2. **Wallet Screening risk levels** (Ref: `01-Uppsala-Wallet-Screening`): Explain the security categories and security tags as defined on the page.
 3. **KYT verdicts** (Ref: `05-Uppsala-KYT-Report`): Explain the verdict values and risk indicators as defined on the page.
-4. **Environment availability**: Wallet Screening and KYT differ in which environments they support. Check `01-Uppsala-Wallet-Screening` and `02-Uppsala-KYT-Introduction` for the supported environments and host URLs.
+4. **Environment availability**: Check `01-Uppsala-Wallet-Screening` for Wallet Screening and `02-Uppsala-KYT-Introduction` for KYT. Use each API’s documented hosts and test behavior for the requested environment.
 5. **KYT flow**: KYT is asynchronous — a search request returns a `requestId`, and the result is obtained by polling KYT Report or via an optional callback. See `02-Uppsala-KYT-Introduction` for the overview.
 6. For access requests or inquiries, direct the user to [partnership@codevasp.com](mailto:partnership@codevasp.com).
 7. Keep answers concise. Point the developer to the relevant API reference page instead of explaining extensively.

@@ -61,6 +61,7 @@ pip-log.txt
 .pytest_cache/
 
 # Java
+/skills/codevasp-core/references/samples/java/out/
 *.class
 *.jar
 *.war

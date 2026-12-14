@@ -24,6 +24,7 @@ public class VaspListSearchWithCipherModule {
 
     String cipherBody = """
         {
+            "allianceName": "CODE",
             "remotePublicKey": "base64RemotePublicKey",
             "apiType": "SEARCH_VASP_LIST"
         }

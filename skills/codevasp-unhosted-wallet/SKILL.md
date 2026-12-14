@@ -1,5 +1,5 @@
 ---
-name: codevasp-unhosted-wallet-guide
+name: codevasp-unhosted-wallet
 description: Expert guidance on CodeVASP Unhosted-Wallet Verification API integration. Use for wallet ownership verification via signature proof, widget rendering, and verification result retrieval.
 metadata: 
   tags: ["codevasp", "unhosted-wallet", "compliance"]
@@ -18,9 +18,9 @@ This skill provides the AI agent with the necessary procedures, references, and 
 
 API references are **not bundled** with this skill. They live at [docs.codevasp.com](https://docs.codevasp.com), which is the single source of truth. Fetch only the page(s) needed for the current question.
 
-- **How to fetch**: Prefer `curl -s <url>` so you get the raw Markdown verbatim. If only a web-fetch tool is available, ask it to return the page content verbatim, not a summary — field names, required flags, and enum values must be exact.
+- **How to fetch**: Prefer `curl -fsSL <url>` so you get the raw Markdown verbatim. If only a web-fetch tool is available, ask it to return the page content verbatim, not a summary — field names, required flags, and enum values must be exact.
 - **Page not listed below?** Fetch `https://docs.codevasp.com/llms.txt` (index of every page) and use the entries under `## English` → `Unhosted Wallet`.
-- **Don't know which page covers a topic?** Search the docs: `curl -s 'https://docs.codevasp.com/.well-known/search?q=<query>&lang=en'` returns matching pages with their Markdown URLs. Use it to locate pages, then fetch the page itself for the full text.
+- **Don't know which page covers a topic?** Search the docs: `curl -fsSL 'https://docs.codevasp.com/.well-known/search?q=<query>&lang=en'` returns matching pages with their Markdown URLs. Use it to locate pages, then fetch the page itself for the full text.
 - **Fetch failed** (no network, blocked, 404): tell the user you could not load the official documentation and name the page you tried. Do not answer from memory as if it were verified.
 
 ## Resource Map

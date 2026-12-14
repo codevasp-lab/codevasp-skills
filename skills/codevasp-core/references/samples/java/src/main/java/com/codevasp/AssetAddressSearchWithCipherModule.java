@@ -25,6 +25,7 @@ public class AssetAddressSearchWithCipherModule {
 
     String cipherBody = """
         {
+            "allianceName": "CODE",
             "remotePublicKey": "$base64RemotePublicKey",
             "apiType": "SEARCH_ADDRESS",
             "request": {

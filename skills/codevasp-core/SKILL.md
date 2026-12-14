@@ -1,5 +1,5 @@
 ---
-name: codevasp-travel-rule-guide
+name: codevasp-core
 description: Expert guidance on Travel Rule compliance, CodeVASP Travel rule API integration, and IVMS101 data structures. Use for VASP discovery, transfer authorization, FAQ, and IVMS101 payload generation/validation.
 metadata: 
   tags: ["codevasp", "travel-rule", "IVMS101", "compliance"]
@@ -17,9 +17,9 @@ This skill provides the AI agent with the necessary procedures, references, and 
 
 Guides and API references are **not bundled** with this skill. They live at [docs.codevasp.com](https://docs.codevasp.com), which is the single source of truth. Fetch only the page(s) needed for the current question.
 
-- **How to fetch**: Prefer `curl -s <url>` so you get the raw Markdown verbatim. If only a web-fetch tool is available, ask it to return the page content verbatim, not a summary — field names, required flags, and enum values must be exact.
+- **How to fetch**: Prefer `curl -fsSL <url>` so you get the raw Markdown verbatim. If only a web-fetch tool is available, ask it to return the page content verbatim, not a summary — field names, required flags, and enum values must be exact.
 - **Page not listed below?** Fetch `https://docs.codevasp.com/llms.txt` (index of every page) and use the entries under `## English` → `Travel Rule`.
-- **Don't know which page covers a topic?** Search the docs: `curl -s 'https://docs.codevasp.com/.well-known/search?q=<query>&lang=en'` returns matching pages with their Markdown URLs. Use it to locate pages, then fetch the page itself for the full text.
+- **Don't know which page covers a topic?** Search the docs: `curl -fsSL 'https://docs.codevasp.com/.well-known/search?q=<query>&lang=en'` returns matching pages with their Markdown URLs. Use it to locate pages, then fetch the page itself for the full text.
 - **Fetch failed** (no network, blocked, 404): tell the user you could not load the official documentation and name the page you tried. Do not answer from memory as if it were verified.
 
 ## Resource Map
@@ -136,6 +136,7 @@ This skill supports VASP developers working on existing projects. As this will b
 2. **Provide Templates**: Fetch the exact, corresponding JSON template from the IVMS101 examples listed above.
 3. **Step-by-Step Instructions**: Guide the developer on populating mandatory fields accurately using the relevant API reference page.
 4. **Provide Code Samples**: Identify the user's preferred language and pull the corresponding boilerplate from `references/samples/` (e.g., provide Node.js snippets if requested).
+   - For Cipher `POST /api/v1/code/api-payloads` samples, always include `"allianceName": "CODE"` at the top level of the request body.
 
 ### Workflow 3: JSON Payload Validation
 If the user provides a JSON payload to validate:
