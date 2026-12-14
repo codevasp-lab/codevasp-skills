@@ -19,6 +19,7 @@ Guides and API references are **not bundled** with this skill. They live at [doc
 
 - **How to fetch**: Prefer `curl -s <url>` so you get the raw Markdown verbatim. If only a web-fetch tool is available, ask it to return the page content verbatim, not a summary — field names, required flags, and enum values must be exact.
 - **Page not listed below?** Fetch `https://docs.codevasp.com/llms.txt` (index of every page) and use the entries under `## English` → `Travel Rule`.
+- **Don't know which page covers a topic?** Search the docs: `curl -s 'https://docs.codevasp.com/.well-known/search?q=<query>&lang=en'` returns matching pages with their Markdown URLs. Use it to locate pages, then fetch the page itself for the full text.
 - **Fetch failed** (no network, blocked, 404): tell the user you could not load the official documentation and name the page you tried. Do not answer from memory as if it were verified.
 
 ## Resource Map
@@ -48,7 +49,8 @@ Be explicit in your responses about which page or file you are referencing.
   - [`10-Returning-Errors`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/10-Returning-Errors): Error code reference and handling.
   - [`11-CodeVASP-Cipher-Server-Module-Guide`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/11-CodeVASP-Cipher-Server-Module-Guide): Cipher Server module integration.
   - [`12-Interoperability-with-Other-Protocols`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/12-Interoperability-with-Other-Protocols): Cross-protocol (GTR, etc.) guidance.
-  - [`13-Go-Live-Preparation`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/13-Go-Live-Preparation): Final checklist for production deployment.
+  - [`13-Travel-Rule-for-API-Deposits-and-Withdrawals`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/13-Travel-Rule-for-API-Deposits-and-Withdrawals): Design patterns for Travel Rule compliance when the VASP exposes its own deposit/withdrawal API (VASP list API, beneficiary parameters, deposit status lookup).
+  - [`14-Go-Live-Preparation`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/14-Go-Live-Preparation): Final checklist for production deployment.
 - **03-Corporate-Travel-Rule/**
   - [`01-Policy`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/03-Corporate-Travel-Rule/01-Policy): Policy framework for corporate accounts.
   - [`02-Comprehensive-Guide`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/03-Corporate-Travel-Rule/02-Comprehensive-Guide): End-to-end integration for Legal Entities.
@@ -81,7 +83,8 @@ Be explicit in your responses about which page or file you are referencing.
   - [`10-Finish-Transfer`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/03-Request-API/10-Finish-Transfer)
   - [`11-Search-VASP-by-TXID-Request`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/03-Request-API/11-Search-VASP-by-TXID-Request)
   - [`12-Search-VASP-by-TXID-Result`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/03-Request-API/12-Search-VASP-by-TXID-Result)
-  - [`13-Asset-Transfer-Data-Request`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/03-Request-API/13-Asset-Transfer-Data-Request)
+  - [`13-Asset-Transfer-Data-Request`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/03-Request-API/13-Asset-Transfer-Data-Request): Counterparty is a CodeVASP member.
+  - [`14-Asset-Transfer-Data-Request-GTR`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/03-Request-API/14-Asset-Transfer-Data-Request-GTR): Counterparty is a GTR member — same endpoint, different behavior.
 - **04-CodeVASP-Cipher/**
   - [`01-Create-Header-Payload-1-Core`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/04-CodeVASP-Cipher/01-Create-Header-Payload-1-Core)
   - [`02-Create-Header-Payload-2-Addon`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/04-CodeVASP-Cipher/02-Create-Header-Payload-2-Addon)
@@ -128,6 +131,8 @@ When the user requests assistance with CodeVASP integrations, adhere rigorously 
 If a developer asks how to implement a specific request (e.g., "How do I authorize a transfer from a Legal Person to a Natural Person?"):
 This skill supports VASP developers working on existing projects. As this will become part of their current software stack, the AI agent must maintain consistency with the existing codebase. Its goal is to implement the CodeVASP protocol within the VASP's deposit and withdrawal modules.
 1. **Explain the Flow**: Detail the conceptual flow using the relevant guides in `02-Development/`. Note specific caveats (e.g., Originator VASPs may only have partial info about Beneficiaries initially).
+   - If the VASP offers deposits or withdrawals through its own API, also use `13-Travel-Rule-for-API-Deposits-and-Withdrawals`.
+   - For an Asset Transfer Data Request, pick the page by counterparty: `13-Asset-Transfer-Data-Request` for CodeVASP members, `14-Asset-Transfer-Data-Request-GTR` for GTR members. The GTR page explains how to tell them apart.
 2. **Provide Templates**: Fetch the exact, corresponding JSON template from the IVMS101 examples listed above.
 3. **Step-by-Step Instructions**: Guide the developer on populating mandatory fields accurately using the relevant API reference page.
 4. **Provide Code Samples**: Identify the user's preferred language and pull the corresponding boilerplate from `references/samples/` (e.g., provide Node.js snippets if requested).
