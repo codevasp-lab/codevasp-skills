@@ -26,6 +26,7 @@ public class AssetTransferAuthorizationWithCipherModule {
 
     String cipherBody = """
         {
+            "allianceName": "CODE",
             "remotePublicKey": "$base64RemotePublicKey",
             "apiType": "TRANSFER_AUTHORIZATION",
             "request": {

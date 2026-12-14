@@ -3,6 +3,7 @@ import axios from "axios";
 (async () => {
     const cipherUrl = 'http://localhost:8787/api/v1/code/api-payloads';
     const payloadBody = Buffer.from('{\n' +
+        '    "allianceName": "CODE",\n' +
         '    "apiType": "CONNECT_VASPS"\n' +
         '}')
     const cipherHeader = {

@@ -9,7 +9,7 @@ import { v4 as uuidv4 } from 'uuid';
 
     const cipherUrl = 'http://localhost:8787/api/v1/code/api-payloads';
     const payloadBody = Buffer.from('{\n' +
-        '    "allianceType": "CODE",\n' +
+        '    "allianceName": "CODE",\n' +
         `    "remotePublicKey": "${b64RemotePublicKey}",` +
         '    "apiType": "TRANSFER_AUTHORIZATION",\n' +
         '    "request" : {\n' +

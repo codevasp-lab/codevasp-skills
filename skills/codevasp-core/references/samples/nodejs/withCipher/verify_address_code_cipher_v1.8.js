@@ -7,6 +7,7 @@ import axios from "axios";
 
     const cipherUrl = 'http://localhost:8787/api/v1/code/api-payloads';
     const payloadBody = Buffer.from('{\n' +
+        '    "allianceName": "CODE",\n' +
         `    "remotePublicKey": "${b64RemotePublicKey}",` +
         '    "apiType": "SEARCH_ADDRESS",\n' +
         '    "request" : {\n' +
