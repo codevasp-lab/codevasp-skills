@@ -1,6 +1,6 @@
 ---
 name: codevasp-core
-description: Expert guidance on Travel Rule compliance, CodeVASP Travel rule API integration, and IVMS101 data structures. Use for VASP discovery, transfer authorization, FAQ, and IVMS101 payload generation/validation.
+description: Guide CodeVASP Travel Rule integration and compliance. Use for deposit and withdrawal flows, VASP discovery and display rules, transfer authorization, Cipher, and IVMS101 payload generation or validation.
 metadata: 
   tags: ["codevasp", "travel-rule", "IVMS101", "compliance"]
   author: "CodeVASP"
@@ -30,27 +30,28 @@ Be explicit in your responses about which page or file you are referencing.
 
 - **01-General/**
   - [`01-Integration-Process`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/01-General/01-Integration-Process): Step-by-step CodeVASP onboarding.
-  - [`02-Communication-Scenarios`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/01-General/02-Communication-Scenarios): High-level interaction diagrams.
-  - [`03-Transaction-Flow`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/01-General/03-Transaction-Flow): Detailed visual and textual transaction flows.
-  - [`04-General-FAQ`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/01-General/04-General-FAQ): Common integration and policy questions.
-  - [`05-Technical-FAQ`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/01-General/05-Technical-FAQ): Technical FAQ.
+  - [`02-Communication-Scenarios`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/01-General/02-Communication-Scenarios): VASP interactions and legal entity selection across protocols.
+  - [`03-Transaction-Flow`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/01-General/03-Transaction-Flow): Withdrawal and deposit flows, including optional discovery paths.
+  - [`04-General-FAQ`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/01-General/04-General-FAQ): Integration and policy questions, with interactive deposit and withdrawal screen examples.
+  - [`05-Technical-FAQ`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/01-General/05-Technical-FAQ): Cipher requirements, VASP list caching, IVMS101 `accountNumber`, and CodeVASP vs. GTR data requests.
 - **02-Development/**
   - [`01-Dev-Environment-Setup`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/01-Dev-Environment-Setup): Initial technical configuration.
   - [`02-Encryption-Decryption`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/02-Encryption-Decryption): Detailed logic for secured payloads.
-  - [`03-Header-Parameter`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/03-Header-Parameter): Mandatory HTTP headers.
+  - [`03-Header-Parameter`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/03-Header-Parameter): Required headers, timestamp expiry, and nonce checks.
   - [`04-IVMS101-part1`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/04-IVMS101-part1): IVMS101 base objects and structures.
-  - [`04-IVMS101-part2`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/04-IVMS101-part2): Advanced IVMS101 fields and validation rules.
-  - [`04-IVMS101-part3`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/04-IVMS101-part3): Additional IVMS101 details.
+  - [`04-IVMS101-part2`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/04-IVMS101-part2): Required fields by VASP role and person type.
+  - [`04-IVMS101-part3`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/04-IVMS101-part3): Request and response objects for Asset Transfer Authorization and Asset Transfer Data Request.
   - [`05-Verifying-Wallet-Address`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/05-Verifying-Wallet-Address): Logic for address validation.
   - [`06-Verify-Names`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/06-Verify-Names): Guidelines for KYC name matching.
   - [`07-Developing-the-Response-Process`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/07-Developing-the-Response-Process): VASP-side response implementation.
   - [`08-Developing-the-Request-Process`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/08-Developing-the-Request-Process): VASP-side request implementation.
   - [`09-Asset-Transfer-Status-Management`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/09-Asset-Transfer-Status-Management): State machine for transfers.
   - [`10-Returning-Errors`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/10-Returning-Errors): Error code reference and handling.
-  - [`11-CodeVASP-Cipher-Server-Module-Guide`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/11-CodeVASP-Cipher-Server-Module-Guide): Cipher Server module integration.
+  - [`11-CodeVASP-Cipher-Server-Module-Guide`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/11-CodeVASP-Cipher-Server-Module-Guide): Cipher setup, cryptography, terms of use, data processing responsibilities, and private key storage.
   - [`12-Interoperability-with-Other-Protocols`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/12-Interoperability-with-Other-Protocols): Cross-protocol (GTR, etc.) guidance.
   - [`13-Travel-Rule-for-API-Deposits-and-Withdrawals`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/13-Travel-Rule-for-API-Deposits-and-Withdrawals): Design patterns for Travel Rule compliance when the VASP exposes its own deposit/withdrawal API (VASP list API, beneficiary parameters, deposit status lookup).
   - [`14-Go-Live-Preparation`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/14-Go-Live-Preparation): Final checklist for production deployment.
+  - [`15-Withdrawal-VASP-List`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/02-Development/15-Withdrawal-VASP-List) — Back-office sync, launch criteria, and enabling destinations after due diligence.
 - **03-Corporate-Travel-Rule/**
   - [`01-Policy`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/03-Corporate-Travel-Rule/01-Policy): Policy framework for corporate accounts.
   - [`02-Comprehensive-Guide`](https://docs.codevasp.com/api/markdown/en/travel-rule/guides/03-Corporate-Travel-Rule/02-Comprehensive-Guide): End-to-end integration for Legal Entities.
@@ -71,7 +72,7 @@ Be explicit in your responses about which page or file you are referencing.
   - [`08-Asset-Transfer-Data-Request`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/02-Response-API/08-Asset-Transfer-Data-Request)
   - [`09-Health-Check`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/02-Response-API/09-Health-Check)
 - **03-Request-API/**
-  - [`01-VASP-List-Search`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/03-Request-API/01-VASP-List-Search)
+  - [`01-VASP-List-Search`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/03-Request-API/01-VASP-List-Search) — Connected VASPs. See `15-Withdrawal-VASP-List` for withdrawal eligibility.
   - [`02-Public-Key-Search`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/03-Request-API/02-Public-Key-Search)
   - [`03-Networks-by-Coin`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/03-Request-API/03-Networks-by-Coin)
   - [`04-Search-VASP-by-Wallet-Request`](https://docs.codevasp.com/api/markdown/en/travel-rule/api-reference/03-Request-API/04-Search-VASP-by-Wallet-Request)
@@ -124,24 +125,26 @@ When the user requests assistance with CodeVASP integrations, adhere rigorously 
 ### Workflow 1: Answering FAQ & Conceptual Questions
 1. Always start by fetching `04-General-FAQ` (and `05-Technical-FAQ` for technical questions) and, where relevant, the IVMS101 guides in `02-Development/` to find authoritative answers.
 2. If the user asks about rules, alliances, or standards, retrieve the exact details (and any provided URLs) from the guides.
-3. The basic implementation for CodeVASP Travel rule standard process is with natural person (KYC) and legal person (KYB, Corporate) accounts.
-4. Keep answers concise. If a topic has an example, point the developer to it instead of explaining extensively.
+3. For Cipher requirements, check `05-Technical-FAQ`. For deployment, key storage, and responsibilities, use `11-CodeVASP-Cipher-Server-Module-Guide`.
+4. Keep answers concise and link relevant examples. For deposit or withdrawal UI questions, share the matching HTML example from `04-General-FAQ`. Each VASP sets its own limit on corporate representatives.
 
 ### Workflow 2: Implementing the CodeVASP Protocol
-If a developer asks how to implement a specific request (e.g., "How do I authorize a transfer from a Legal Person to a Natural Person?"):
-This skill supports VASP developers working on existing projects. As this will become part of their current software stack, the AI agent must maintain consistency with the existing codebase. Its goal is to implement the CodeVASP protocol within the VASP's deposit and withdrawal modules.
-1. **Explain the Flow**: Detail the conceptual flow using the relevant guides in `02-Development/`. Note specific caveats (e.g., Originator VASPs may only have partial info about Beneficiaries initially).
+Follow the developer’s existing codebase when implementing Travel Rule flows for natural persons (KYC) and legal persons (KYB).
+
+1. **Explain the flow** using the guides and API references relevant to the request.
+   - For deposits and withdrawals, start with `03-Transaction-Flow`. Withdrawals begin with user input and deposits begin with on-chain monitoring. Search VASP by Wallet is optional.
+   - For withdrawal destinations, use `01-VASP-List-Search` with `15-Withdrawal-VASP-List`. Sync the full list periodically. Store visibility per `vaspEntityId`, default new entries to off, and preserve existing settings on refresh. Follow the guide’s launch and due diligence criteria before displaying destinations. For multiple entities under one exchange name, see `02-Communication-Scenarios`.
    - If the VASP offers deposits or withdrawals through its own API, also use `13-Travel-Rule-for-API-Deposits-and-Withdrawals`.
-   - For an Asset Transfer Data Request, pick the page by counterparty: `13-Asset-Transfer-Data-Request` for CodeVASP members, `14-Asset-Transfer-Data-Request-GTR` for GTR members. The GTR page explains how to tell them apart.
-2. **Provide Templates**: Fetch the exact, corresponding JSON template from the IVMS101 examples listed above.
-3. **Step-by-Step Instructions**: Guide the developer on populating mandatory fields accurately using the relevant API reference page.
-4. **Provide Code Samples**: Identify the user's preferred language and pull the corresponding boilerplate from `references/samples/` (e.g., provide Node.js snippets if requested).
+   - For an Asset Transfer Data Request, check the counterparty’s `allianceName` in the VASP list. Use `13-Asset-Transfer-Data-Request` to retrieve originator information from CodeVASP members or `14-Asset-Transfer-Data-Request-GTR` to have GTR members verify it. To include GTR members in TXID searches, supply both `currency` and `network` per `11-Search-VASP-by-TXID-Request`.
+2. **Provide templates** by fetching the IVMS101 example matching the operation, message direction, and person types.
+3. **Explain mandatory fields** using the relevant API reference. Account for information the originating VASP may lack about the beneficiary at request time.
+4. **Provide code samples** from `references/samples/` in the developer’s preferred language. Verify fields against the current API reference.
    - For Cipher `POST /api/v1/code/api-payloads` samples, always include `"allianceName": "CODE"` at the top level of the request body.
 
 ### Workflow 3: JSON Payload Validation
 If the user provides a JSON payload to validate:
 1. **Schema Check**: Fetch `json-schema.json` and validate the payload against it. If a JSON Schema validator is available (e.g. `python -m jsonschema`, `npx ajv-cli`), run it for a deterministic result; otherwise compare field by field.
-2. **Rule Check**: Verify specific fields against the CodeVASP rules in the IVMS101 guides `04-IVMS101-part1`–`part3` (e.g., string encoding must be UTF-8, case-insensitive values, etc.).
+2. **Rule Check**: Check formatting, required fields, and message direction in `04-IVMS101-part1`–`part3` and the applicable API reference. When supplied, each party’s `accountNumber` must use the deposit address its VASP assigned to that user. See `05-Technical-FAQ` for the distinction from an outgoing hot wallet and `05-Verifying-Wallet-Address` for tags and memos.
 3. **Provide Feedback**: Identify errors with line-item precision.
 
 ## Compliance Constraints
