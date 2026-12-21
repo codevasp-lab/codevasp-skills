@@ -18,7 +18,7 @@ Once loaded, you can ask your AI assistant to:
 ## List of Skills
 
 ### CodeVASP Core (`skills/codevasp-core`)
-Expert guidance on Travel Rule compliance, CodeVASP API integration, and IVMS101 data structures. Covers VASP discovery, transfer authorization, encryption/decryption, and corporate Travel Rule flows. Includes code samples in Node.js, Python, Java, and Go.
+Expert guidance on Travel Rule compliance, CodeVASP API integration, and IVMS101 data structures. Covers deposit and withdrawal flows, VASP discovery and withdrawal list management, transfer authorization, encryption/decryption, and corporate Travel Rule flows. Includes code samples in Node.js, Python, Java, and Go.
 
 ### CodeVASP Unhosted Wallet (`skills/codevasp-unhosted-wallet`)
 Expert guidance on Unhosted Wallet Verification API integration. Covers wallet ownership verification via cryptographic signature proof (ECDSA secp256k1), widget rendering (Vanilla JS & React), client event handling, and verification result retrieval. See [docs.codevasp.com](https://docs.codevasp.com) for supported networks and details.
