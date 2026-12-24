@@ -4,7 +4,7 @@ description: Expert guidance on CodeVASP Uppsala Screening API integration. Use 
 metadata: 
   tags: ["codevasp", "uppsala", "screening", "compliance", "AML", "KYT"]
   author: "CodeVASP"
-  version: "2.0.0"
+  version: "2.1.0"
   
 ---
 

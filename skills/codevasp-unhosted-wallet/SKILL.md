@@ -4,7 +4,7 @@ description: Expert guidance on CodeVASP Unhosted-Wallet Verification API integr
 metadata: 
   tags: ["codevasp", "unhosted-wallet", "compliance"]
   author: "CodeVASP"
-  version: "1.0.0"
+  version: "1.1.0"
   
 ---
 
