@@ -4,7 +4,7 @@ description: Guide CodeVASP Travel Rule integration and compliance. Use for depo
 metadata: 
   tags: ["codevasp", "travel-rule", "IVMS101", "compliance"]
   author: "CodeVASP"
-  version: "1.0.0"
+  version: "1.1.0"
   
 ---
 
