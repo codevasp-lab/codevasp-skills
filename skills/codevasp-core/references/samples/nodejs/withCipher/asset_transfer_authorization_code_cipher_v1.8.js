@@ -18,7 +18,7 @@ import { v4 as uuidv4 } from 'uuid';
         `        "transferId": "${transferId}",` +
         '        "tradeCurrency": "KRW",\n' +
         '        "currency": "BTC",\n' +
-        '        "isExceedingThreshold": true,\n' +
+        '        "isExceedingThreshold": "true",\n' +
         '        "originatorLegalName": "(주)코인원",\n' +
         '        "originatorLegalPersonLastName": "Kim",\n' +
         '        "originatorLegalPersonFirstName": "Chulsu",\n' +

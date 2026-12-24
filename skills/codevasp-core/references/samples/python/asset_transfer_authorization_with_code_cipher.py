@@ -30,7 +30,7 @@ data = f'{{"allianceName": "CODE", "remotePublicKey": "{beneficiary_vasp_public_
        f'"historicalCost": "",' \
        f'"currency": "BTC",' \
        f'"originatingVasp": {{}},' \
-       f'"isExceedingThreshold": true,' \
+       f'"isExceedingThreshold": "true",' \
        f'"originatorLegalName": "(주)코인원",' \
        f'"originatorLegalPersonLastName": "Kim",' \
        f'"originatorLegalPersonFirstName": "Chulsu",' \

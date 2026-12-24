@@ -18,7 +18,7 @@ Once loaded, you can ask your AI assistant to:
 ## List of Skills
 
 ### CodeVASP Core (`skills/codevasp-core`)
-Expert guidance on Travel Rule compliance, CodeVASP API integration, and IVMS101 data structures. Covers deposit and withdrawal flows, VASP discovery and withdrawal list management, transfer authorization, encryption/decryption, and corporate Travel Rule flows. Includes code samples in Node.js, Python, Java, and Go.
+Expert guidance on Travel Rule compliance, CodeVASP API integration, and IVMS101 data structures. Covers deposit and withdrawal flows, VASP discovery and withdrawal list management, transfer authorization, encryption/decryption, and corporate Travel Rule flows. For Korean-speaking users, it also covers ID Connect and transfers with GTR (including Binance) and VerifyVASP members, which are available only to VASPs registered in South Korea. Includes code samples in Node.js, Python, Java, and Go.
 
 ### CodeVASP Unhosted Wallet (`skills/codevasp-unhosted-wallet`)
 Expert guidance on Unhosted Wallet Verification API integration. Covers wallet ownership verification via cryptographic signature proof (ECDSA secp256k1), widget rendering (Vanilla JS & React), client event handling, and verification result retrieval. See [docs.codevasp.com](https://docs.codevasp.com) for supported networks and details.
@@ -54,7 +54,7 @@ npx skills add https://github.com/codevasp-lab/codevasp-skills/skills/codevasp-u
 
 Each skill is built using the "Domain-specific intelligence" pattern:
 - **`SKILL.md`**: The brain of the skill. This contains the triggers, the workflow instructions, and a resource map linking to the official documentation pages the AI should read.
-- **Documentation (remote)**: Guides and API references are **not bundled**. They are fetched on demand as Markdown from [docs.codevasp.com](https://docs.codevasp.com), the single source of truth (index: [`llms.txt`](https://docs.codevasp.com/llms.txt)). To change documentation content, edit the docs site — not this repository.
+- **Documentation (remote)**: Guides and API references are **not bundled**. They are fetched on demand as Markdown from [docs.codevasp.com](https://docs.codevasp.com), the single source of truth (index: [`llms.txt`](https://docs.codevasp.com/llms.txt)). The Korean and English docs are maintained separately: the skills read the Korean pages for users who write in Korean and the English pages for everyone else. To change documentation content, edit the docs site — not this repository.
 - **IVMS101 examples & schema (remote)**: JSON templates and the IVMS101 JSON schema are fetched from [codevasp-lab/IVMS101](https://github.com/codevasp-lab/IVMS101) (`main` branch).
 - **`references/samples/`** (Core only): Functional code snippets in Node.js, Python, Java, Go for integration logic. This is the only content bundled locally.
 

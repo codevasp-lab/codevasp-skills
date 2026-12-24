@@ -37,7 +37,7 @@ public class AssetTransferAuthorizationWithCipherModule {
                 "historicalCost": "",
                 "currency": "BTC",
                 "originatingVasp": {},
-                "isExceedingThreshold": true,
+                "isExceedingThreshold": "true",
                 "originatorNaturalPersonLastName": "Barnes",
                 "originatorNaturalPersonFirstName": "Robert",
                 "originatorNaturalPersonLocalLastName": "반스",

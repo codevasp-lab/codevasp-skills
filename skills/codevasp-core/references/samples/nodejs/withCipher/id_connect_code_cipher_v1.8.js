@@ -2,17 +2,17 @@ import axios from "axios";
 import { v4 as uuidv4 } from 'uuid';
 
 (async () => {
-    const vaspEntityId = 'UMAyjXzBdHpn1KoBkpJbm'; // 대상 VASP의 Entity ID
+    const vaspEntityId = 'gdummy'; // 개발 환경의 테스트 VASP. 운영 환경에서는 ID Connect 가용 VASP 목록에서 확인한 Entity ID 사용
     const requestId = uuidv4();
 
     const cipherUrl = 'http://localhost:8787/api/v1/code/connect/hash';
     const payloadBody = Buffer.from('{\n' +
-        '    "firstName": "Seonghoon",\n' +
-        '    "lastName": "Ju",\n' +
-        '    "dateOfBirth": "1981-04-11",\n' +
-        '    "accountNumber": "0x35f11fd920fb010dd3cb5c19489a9149be164a55",\n' +
-        '    "network": "ETH",\n' +
-        '    "currency": "ETH",\n' +
+        '    "firstName": "Satoshi",\n' +
+        '    "lastName": "Nakamoto",\n' +
+        '    "dateOfBirth": "1986-11-21",\n' +
+        '    "accountNumber": "0x150aaaffd6aef9db8a35f78ec9dc9ac474c54e65",\n' +
+        '    "network": "BTC",\n' +
+        '    "currency": "BTC",\n' +
         `    "requestId": "${requestId}",` +
         '    "tag": ""\n' +
         '}')

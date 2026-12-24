@@ -24,8 +24,12 @@ This skill provides the AI agent with the necessary procedures, references, and 
 API references are **not bundled** with this skill. They live at [docs.codevasp.com](https://docs.codevasp.com), which is the single source of truth. Fetch only the page(s) needed for the current question.
 
 - **How to fetch**: Prefer `curl -fsSL <url>` so you get the raw Markdown verbatim. If only a web-fetch tool is available, ask it to return the page content verbatim, not a summary — field names, required flags, and enum values must be exact.
-- **Page not listed below?** Fetch `https://docs.codevasp.com/llms.txt` (index of every page) and use the entries under `## English` → `Uppsala Screening`.
-- **Don't know which page covers a topic?** Search the docs: `curl -fsSL 'https://docs.codevasp.com/.well-known/search?q=<query>&lang=en'` returns matching pages with their Markdown URLs. Use it to locate pages, then fetch the page itself for the full text.
+- **Choose the docs language first**: The Korean and English docs are maintained separately and can differ in content, not just wording.
+  - **Korean-speaking user** (writes in Korean): use the Korean pages. Replace `/api/markdown/en/` with `/api/markdown/ko/` in the links below; the rest of the path is the same.
+  - **Any other user**: use the English pages as linked below.
+  - Decide from the language the user writes in, not from code, payloads, or names. Follow an explicit request for the other version. Keep to one version for the whole answer, and do not fill gaps in one from the other.
+- **Page not listed below?** Fetch `https://docs.codevasp.com/llms.txt` (index of every page) and use the entries under `## English` → `Uppsala Screening`, or for Korean-speaking users `## 한국어` → `Uppsala 스크리닝`.
+- **Don't know which page covers a topic?** Search the docs: `curl -fsSL 'https://docs.codevasp.com/.well-known/search?q=<query>&lang=en'` returns matching pages with their Markdown URLs. Use `lang=ko` for Korean-speaking users. Use it to locate pages, then fetch the page itself for the full text.
 - **Fetch failed** (no network, blocked, 404): tell the user you could not load the official documentation and name the page you tried. Do not answer from memory as if it were verified.
 
 ## Resource Map
